@@ -18,19 +18,14 @@ switch with the control centre buttons, or open the rofi menu (its `rofi` button
 
 ```lua
 -- hyprland.lua
-hl.bind("SUPER + T", hl.dsp.exec_cmd("sh ~/.config/quickshell/minimal/scripts/theme-menu.sh"))
-```
-
-```bash
-# hyprland.conf
-bind = SUPER, T, exec, sh ~/.config/quickshell/minimal/scripts/theme-menu.sh
+hl.bind("SUPER + T", hl.dsp.exec_cmd("sh ~/.config/quickshell/minim-shell/scripts/theme-menu.sh"))
 ```
 
 - adaptive color scheme only works with awww, swww, and hyprpaper, checked every 5s.
 - other wallpaper tool:
 
 ```bash
-sh ~/.config/quickshell/minimal/scripts/theme-menu.sh wallpaper /path/to/image
+sh ~/.config/quickshell/minim-shell/scripts/theme-menu.sh wallpaper /path/to/image
 ```
 
   (no path = auto again).
@@ -39,14 +34,14 @@ sh ~/.config/quickshell/minimal/scripts/theme-menu.sh wallpaper /path/to/image
 > **note:** the adaptive color scheme only works with awww, swww, and hyprpaper. if something goes wrong, the reason is shown in red in the control centre. these help narrow it down:
 >
 > ```bash
-> sh ~/.config/quickshell/minimal/scripts/palette.sh   # should print a palette
-> sh ~/.config/quickshell/minimal/scripts/theme-menu.sh
-> qs log -c minimal
+> sh ~/.config/quickshell/minim-shell/scripts/palette.sh   # should print a palette
+> sh ~/.config/quickshell/minim-shell/scripts/theme-menu.sh
+> qs log -c minim-shell
 > ```
 
 ## settings
 
-control centre > settings: attached or detached bar, element order, corner radius, text or glyph mode. glyph mode needs a nerd font (the "symbols nerd font" package is enough). caffeine blocks hypridle and other idle daemons until turned off.
+control centre - settings: attached or detached bar, element order, corner radius, text or glyph mode. glyph mode needs a nerd font (the "symbols nerd font" package is enough). caffeine blocks hypridle and other idle daemons until turned off.
 
 ## app launcher
 
@@ -54,32 +49,21 @@ control centre > settings: attached or detached bar, element order, corner radiu
 
 ```lua
 -- hyprland.lua
-hl.bind("SUPER + D", hl.dsp.exec_cmd("sh ~/.config/quickshell/minimal/scripts/launcher.sh"))
-```
-
-```bash
-# hyprland.conf
-bind = SUPER, D, exec, sh ~/.config/quickshell/minimal/scripts/launcher.sh
+hl.bind("SUPER + D", hl.dsp.exec_cmd("sh ~/.config/quickshell/minim-shell/scripts/launcher.sh"))
 ```
 
 ## install
 
 ```bash
 mkdir -p ~/.config/quickshell
-cp -r minimal ~/.config/quickshell/
-qs -c minimal
+cp -r minim-shell ~/.config/quickshell/
+qs -c minim-shell
 ```
 
 autostart, lua config (`hyprland.lua`):
 
 ```lua
-hl.on("hyprland.start", function() hl.exec_cmd("qs -c minimal") end)
-```
-
-autostart, old config (`hyprland.conf`):
-
-```bash
-exec-once = qs -c minimal
+hl.on("hyprland.start", function() hl.exec_cmd("qs -c minim-shell") end)
 ```
 
 stop any other bar (waybar etc.) first. colours and sizes live in `core/Theme.qml`.

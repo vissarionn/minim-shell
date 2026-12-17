@@ -2,6 +2,14 @@
 
 a shell for hyprland that does everything you'd want it to while staying out of your way
 
+text mode preview:
+
+![Preview](preview-text.png)
+
+glyph mode preview:
+
+![Preview](preview-glyphs.png)
+
 ## pre-requisites
 
 - quickshell 0.3.0 or newer, hyprland
